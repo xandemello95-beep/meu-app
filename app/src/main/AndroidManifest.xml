@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- PERMISSÕES CRUCIAIS PARA A BURLA E O SERVIÇO FOREGROUND -->
+
+    <!-- 1. Permissão para desenhar sobre outros aplicativos (SYSTEM_ALERT_WINDOW) - CRUCIAL para o HookHelper/Overlay -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+
+    <!-- 2. Permissão para serviços em primeiro plano (FOREGROUND_SERVICE) - Necessário para o CameraHookService -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+
+    <!-- 3. Permissão para a nova API de Serviços Foreground de Câmera (SDK 34+) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>
+
+    <!-- 4. Permissão para ler/escrever armazenamento (necessário para o FileProvider em alguns dispositivos) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+
+    <application
+        android:name=".FakeCameraApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MyApplication"
+        android:usesCleartextTraffic="true">
+
+        <!-- 1. DECLARAÇÃO DA ACTIVITY PRINCIPAL -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MyApplication">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2. DECLARAÇÃO DA FAKECAMERAACTIVITY (A Activity de Burla) -->
+        <activity
+            android:name=".FakeCameraActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MyApplication"
+            android:label="Câmera Falsa">
+            <!-- A FakeCameraActivity é declarada para lidar com a ação de captura de imagem -->
+            <intent-filter android:priority="999">
+                <action android:name="android.media.action.IMAGE_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 3. DECLARAÇÃO DO SERVIÇO DE FUNDO (HOOK) -->
+        <service
+
+        android:name=".CameraHookService"
+        android:exported="false"
+        android:foregroundServiceType="camera" />
+
+        <!-- 4. DECLARAÇÃO DO FILE PROVIDER (Para retornar a foto falsa) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+    </application>
+</manifest>

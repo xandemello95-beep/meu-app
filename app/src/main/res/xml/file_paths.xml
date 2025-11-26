@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Permite acesso à pasta de cache do aplicativo, onde a foto falsa será guardada temporariamente. -->
+    <cache-path name="fake_photos" path="fake_photos/" />
+</paths>

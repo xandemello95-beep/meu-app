@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Define um tema base para o aplicativo. -->
+    <style name="Theme.MyApplication" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Tema de Splash Screen (opcional, mas boa prática) -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- Define a cor da janela de fundo (se necessário) -->
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+<!-- Ficheiro: rounded_border.xml (Localizado em res/drawable) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Cor de Fundo da Área da Câmera Falsa -->
+    <solid android:color="#2C2C2C" />
+
+    <!-- Cantos Arredondados -->
+    <corners android:radius="16dp" />
+
+    <!-- Borda (para dar uma sensação de profundidade/moldura) -->
+    <stroke
+        android:width="2dp"
+        android:color="#4A4A4A" />
+</shape>
